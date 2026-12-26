@@ -1,30 +1,18 @@
-name: Build Single Windows EXE
+[Setup]
+AppName=CAN Tools Suite
+AppVersion=1.0
+DefaultDirName={autopf}\CAN_Tools_Suite
+DefaultGroupName=CAN Tools Suite
+OutputDir=dist
+OutputBaseFilename=CAN_Tools_Setup
+Compression=lzma2/max
+SolidCompression=yes
+PrivilegesRequired=lowest
 
-on:
-  push:
-  workflow_dispatch:
+[Files]
+Source: "apps\*"; DestDir: "{app}"; Excludes: "unins000.*,*.pdb"; Flags: ignoreversion recursesubdirs createallsubdirs
 
-jobs:
-  build-exe:
-    runs-on: windows-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Ensure Inno Setup is available
-        shell: pwsh
-        run: |
-          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) {
-            choco install innosetup -y --no-progress
-          }
-
-      - name: Compile single CAN_Tools_Setup.exe
-        shell: pwsh
-        run: |
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" setup.iss
-
-      - name: Upload CAN_Tools_Setup.exe
-        uses: actions/upload-artifact@v4
-        with:
-          name: CAN_Tools_Single_EXE
-          path: dist/CAN_Tools_Setup.exe
+[Icons]
+Name: "{autodesktop}\Gen2 Configuration Software"; Filename: "{app}\Gen2_Configuration_Software.exe"
+Name: "{autodesktop}\IDL File Extraction Tool"; Filename: "{app}\IDLFileExtractionTool.exe"
+Name: "{autodesktop}\ODL Software"; Filename: "{app}\ODL_Software.exe"
