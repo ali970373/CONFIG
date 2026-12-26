@@ -10,7 +10,7 @@ SolidCompression=yes
 PrivilegesRequired=lowest
 
 [Files]
-Source: "apps\*"; DestDir: "{app}"; Excludes: "unins000.*,*.pdb"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "*"; DestDir: "{app}"; Excludes: "unins000.*,*.pdb,setup.iss,README*,.git*,.github\*,dist\*"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autodesktop}\Gen2 Configuration Software"; Filename: "{app}\Gen2_Configuration_Software.exe"
